@@ -157,7 +157,7 @@ def build(dm_all, display_name, slug_fn, sport, games=None, log=print):
                 'kickoff': m.get('kickoff'),
                 'home_rank': m.get('home_rank'), 'away_rank': m.get('away_rank'),
                 'home_record': m.get('home_record'), 'away_record': m.get('away_record'),
-                'p_home': m.get('p_home'),
+                'p_home': m.get('p_home'), 'p_away': m.get('p_away'), 'p_draw': m.get('p_draw'),
                 'quality': m.get('quality'), 'stakes': m.get('stakes_score'), 'juice': m.get('juice'),
                 'odds': m.get('stakes'),
             })
@@ -176,7 +176,7 @@ def build(dm_all, display_name, slug_fn, sport, games=None, log=print):
         upcoming[(a, b)] = {
             'season': season, 'date': date, 'kickoff': m.get('kickoff'), 'home': m['home'], 'away': m['away'],
             'home_name': display_name(m['home'], season), 'away_name': display_name(m['away'], season),
-            'neutral': bool(m.get('neutral')), 'p_home': m.get('p_home'), 'line': m.get('line'),
+            'neutral': bool(m.get('neutral')), 'p_home': m.get('p_home'), 'p_away': m.get('p_away'), 'p_draw': m.get('p_draw'), 'line': m.get('line'),
             'quality': m.get('quality'), 'stakes': m.get('stakes_score'), 'juice': m.get('juice'),
             'odds': m.get('stakes'),
         }
