@@ -563,7 +563,7 @@ date,season,competition,league_match,home_team,away_team,home_score,away_score,h
 1998-10-10,1998,MLS,True,D.C. United,Columbus Crew,2,0,,,False,,False,,fbcsv-mls-1998-1998-10-10-D.C. United-Columbus Crew SC,Playoff
 1998-10-17,1998,MLS,True,Columbus Crew,D.C. United,4,2,,,False,,False,,fbcsv-mls-1998-1998-10-17-Columbus Crew SC-D.C. United,Playoff
 1998-10-20,1998,MLS,True,D.C. United,Columbus Crew,3,0,,,False,,False,,fbcsv-mls-1998-1998-10-20-D.C. United-Columbus Crew SC,Playoff
-1998-10-24,1998,MLS,True,Chicago Fire FC,D.C. United,2,0,,,False,,True,,fbcsv-mls-1998-1998-10-24-Chicago Fire-D.C. United,Playoff
+1998-10-24,1998,MLS,True,Chicago Fire FC,D.C. United,2,0,,,False,,False,,fbcsv-mls-1998-1998-10-24-Chicago Fire-D.C. United,Playoff
 1999-03-19,1999,MLS,True,FC Dallas,Sporting Kansas City,4,0,,,False,,False,,fbcsv-mls-1999-1999-03-19-FC Dallas-Sporting Kansas City,Regular
 1999-03-19,1999,MLS,True,San Jose Earthquakes,Chicago Fire FC,1,3,,,False,,False,,fbcsv-mls-1999-1999-03-19-San Jose Earthquakes-Chicago Fire,Regular
 1999-03-19,1999,MLS,True,LA Galaxy,Colorado Rapids,2,1,,,False,,False,,fbcsv-mls-1999-1999-03-19-LA Galaxy-Colorado Rapids,Regular
@@ -769,7 +769,7 @@ date,season,competition,league_match,home_team,away_team,home_score,away_score,h
 1999-11-06,1999,MLS,True,Columbus Crew,D.C. United,5,1,,,False,,False,,fbcsv-mls-1999-1999-11-06-Columbus Crew SC-D.C. United,Playoff
 1999-11-10,1999,MLS,True,LA Galaxy,FC Dallas,3,1,,,False,,False,,fbcsv-mls-1999-1999-11-10-LA Galaxy-FC Dallas,Playoff
 1999-11-12,1999,MLS,True,D.C. United,Columbus Crew,4,0,,,False,,False,,fbcsv-mls-1999-1999-11-12-D.C. United-Columbus Crew SC,Playoff
-1999-11-20,1999,MLS,True,D.C. United,LA Galaxy,2,0,,,False,,True,,fbcsv-mls-1999-1999-11-20-D.C. United-LA Galaxy,Playoff
+1999-11-20,1999,MLS,True,D.C. United,LA Galaxy,2,0,,,False,,False,,fbcsv-mls-1999-1999-11-20-D.C. United-LA Galaxy,Playoff
 2000-03-17,2000,MLS,True,FC Dallas,Chicago Fire FC,4,2,,,False,,False,,fbcsv-mls-2000-2000-03-17-FC Dallas-Chicago Fire,Regular
 2000-03-17,2000,MLS,True,LA Galaxy,Colorado Rapids,2,1,,,False,,False,,fbcsv-mls-2000-2000-03-17-LA Galaxy-Colorado Rapids,Regular
 2000-03-17,2000,MLS,True,Miami Fusion,New England Revolution,1,1,,,False,,False,,fbcsv-mls-2000-2000-03-17-Miami Fusion-New England Revolution,Regular
@@ -976,7 +976,7 @@ date,season,competition,league_match,home_team,away_team,home_score,away_score,h
 2000-09-29,2000,MLS,True,Red Bull New York,Chicago Fire FC,2,0,,,False,,False,,fbcsv-mls-2000-2000-09-29-Red Bull New York-Chicago Fire,Playoff
 2000-10-05,2000,MLS,True,Chicago Fire FC,Red Bull New York,3,2,,,False,,False,,fbcsv-mls-2000-2000-10-05-Chicago Fire-Red Bull New York,Playoff
 2000-10-05,2000,MLS,True,Sporting Kansas City,LA Galaxy,1,0,,,False,,False,,fbcsv-mls-2000-2000-10-05-Sporting Kansas City-LA Galaxy,Playoff
-2000-10-14,2000,MLS,True,Chicago Fire FC,Sporting Kansas City,0,1,,,False,,True,,fbcsv-mls-2000-2000-10-14-Chicago Fire-Sporting Kansas City,Playoff
+2000-10-14,2000,MLS,True,Chicago Fire FC,Sporting Kansas City,0,1,,,False,,False,,fbcsv-mls-2000-2000-10-14-Chicago Fire-Sporting Kansas City,Playoff
 2001-04-06,2001,MLS,True,Columbus Crew,Chicago Fire FC,1,1,,,False,,False,,fbcsv-mls-2001-2001-04-06-Columbus Crew SC-Chicago Fire,Regular
 2001-04-06,2001,MLS,True,D.C. United,Sporting Kansas City,3,2,,,False,,False,,fbcsv-mls-2001-2001-04-06-D.C. United-Sporting Kansas City,Regular
 2001-04-06,2001,MLS,True,FC Dallas,Tampa Bay Mutiny,2,4,,,False,,False,,fbcsv-mls-2001-2001-04-06-FC Dallas-Tampa Bay Mutiny,Regular
