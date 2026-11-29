@@ -35,8 +35,8 @@ jobs:
         uses: actions/cache/restore@v4
         with:
           path: cobi_ratings.csv.gz
-          key: cobi-ratings-${{ github.run_id }}
-          restore-keys: cobi-ratings-
+          key: cobi-ratings-v2-${{ github.run_id }}
+          restore-keys: cobi-ratings-v2-
 
       - name: Run ratings engine
         run: python cobi.py
@@ -47,7 +47,7 @@ jobs:
         uses: actions/cache/save@v4
         with:
           path: cobi_ratings.csv.gz
-          key: cobi-ratings-${{ github.run_id }}
+          key: cobi-ratings-v2-${{ github.run_id }}
 
       # Once the regular season ends: the real playoff seeds (warns, then
       # fails the run if they can't be fetched and checked)

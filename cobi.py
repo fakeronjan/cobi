@@ -529,6 +529,12 @@ def load_gapfill():
             print(f"  [gapfill] {p} not found - skipping")
             continue
         df = pd.read_csv(p)
+        # Canonical names before the merge dedupes on (date, home, away): the
+        # stored DB already holds canonical names, so a raw rebrand name here
+        # ('Columbus Crew SC', 'Chicago Fire') kept every one of those games twice.
+        for c in ('home_team', 'away_team', 'shootout_winner'):
+            if c in df.columns:
+                df[c] = df[c].map(lambda n: canonical_team(n) if isinstance(n, str) else n)
         print(f"  [gapfill] {p}: {len(df):,} rows")
         frames.append(df)
     if not frames:
@@ -670,9 +676,12 @@ def run_pipeline(scrape=True):
     df['home_team'] = df['home_team'].map(lambda n: canonical_team(n))
     df['away_team'] = df['away_team'].map(lambda n: canonical_team(n))
     n_renamed = (pre_home != df['home_team']).sum()
+    # A game stored under two spellings of a club collapses once names are
+    # canonical: keep one row per (date, home, away).
+    df = df.drop_duplicates(subset=['date', 'home_team', 'away_team'], keep='first')
     if len(df) != pre_count or n_renamed > 0:
         if len(df) != pre_count:
-            print(f"  filtered {pre_count - len(df):,} non-MLS rows from on-disk data")
+            print(f"  filtered {pre_count - len(df):,} non-MLS, exhibition or duplicate rows from on-disk data")
         if n_renamed > 0:
             print(f"  normalized {n_renamed:,} home_team names via MLS_TEAM_ALIASES")
         df.to_csv('all_club_games.csv', index=False)

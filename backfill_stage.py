@@ -1,14 +1,16 @@
-"""One-off: fill all_club_games.csv `stage` (ESPN season slug) for 2019+.
+"""One-off: fill all_club_games.csv `stage` (ESPN season slug) for ESPN-era
+rows (2002+; pass a first season to narrow, e.g. `python backfill_stage.py 2019`).
 
 ESPN's scoreboard only takes single dates, so this walks every date that has
 a stored 2019+ game, maps event_id -> slug, and writes the column back.
 Idempotent; rerun only if older rows are missing stage.
 """
+import sys
 import time
 import pandas as pd
 from cobi import espn_fetch_day
 
-FIRST_SEASON = 2019
+FIRST_SEASON = int(sys.argv[1]) if len(sys.argv) > 1 else 2002
 
 df = pd.read_csv('all_club_games.csv', dtype={'event_id': str})
 if 'stage' not in df.columns:

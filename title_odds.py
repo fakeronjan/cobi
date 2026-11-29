@@ -155,6 +155,30 @@ def uses_ppg(season):
     return season == 2020
 
 
+def legacy_phase(stage):
+    """Pre-2019 stage label -> 'regular', 'playoff' or None (preseason,
+    friendlies, unlabeled). 1996-2001 rows carry footballcsv's Regular /
+    Playoff / Final; 2002-2018 carry ESPN slugs ('regular-season-2008',
+    'conference-semi-finals', 'knockout---eastern-conf', 'final', ...)."""
+    s = stage.lower() if isinstance(stage, str) else ''
+    if not s or s == 'preseason' or 'all-star' in s:
+        return None
+    if s.startswith('regular'):
+        return 'regular'
+    return 'playoff'
+
+
+def legacy_playoff_flags(stages, dates):
+    """Playoff flag per row of one pre-2019 season: a playoff label, or a
+    'regular' label dated after the season's first playoff match (ESPN files
+    2004's conference finals and MLS Cup under regular-season-2004)."""
+    ph = [legacy_phase(x) for x in stages]
+    po_dates = [d for p, d in zip(ph, dates) if p == 'playoff']
+    first = min(po_dates) if po_dates else None
+    return [p == 'playoff' or (p == 'regular' and first is not None and d > first)
+            for p, d in zip(ph, dates)]
+
+
 def stage_round(stage):
     """Map an ESPN season slug to our round tag (None = not a playoff game)."""
     s = stage.lower() if isinstance(stage, str) else ''

@@ -367,6 +367,18 @@ if __name__ == '__main__':
     raise SystemExit('Run via generate_data.py (needs the Daily Matchups build)')
 
 
+def _legacy_round(st):
+    """Round tag for a 2002-2018 ESPN playoff slug, or None when the slug
+    names no round ('2002-playoffs', footballcsv's 'Playoff')."""
+    if 'semi' in st:
+        return 'R2'
+    if 'conference-finals' in st or st.startswith('finals---'):
+        return 'Conf Final'
+    if st.startswith('knockout'):
+        return 'R1'
+    return None
+
+
 def _soccer_games(lg):
     """COBI's own MLS game list (generate_data's games_lg, canonical names and
     its is_playoff rule: ESPN stage when staged, else after Decision Day) in
@@ -374,7 +386,7 @@ def _soccer_games(lg):
     Playoff matches carry their round and the series winner (the side that
     played on, or the MLS Cup winner, on penalties if needed); a shootout's
     winner rides along, though the match counts as a draw."""
-    g = lg[~lg['stage'].fillna('').str.startswith('mls-is-back')].copy()
+    g = lg[~lg['stage'].fillna('').str.startswith('mls-is-back') & lg['stage'].fillna('').ne('preseason')].copy()
     g['date_game'] = g['date'].dt.strftime('%Y-%m-%d')
     g['season'] = g['date'].dt.year.astype(int)
     g = g.drop_duplicates(subset=['date_game', 'home_team', 'away_team', 'home_score', 'away_score'])
@@ -384,13 +396,13 @@ def _soccer_games(lg):
     g['pens_winner'] = [w if str(p).lower() in ('true', '1') and isinstance(w, str) else None
                         for p, w in zip(g['penalties'], g['shootout_winner'])]
     g['po'] = g['is_playoff'].astype(bool)
-    # Years without ESPN stage slugs: COBI's Decision Day heuristic misfiles
-    # some final-weekend games (2010's last round was spread over days with
-    # fewer than 6 games). Sturdier here: every club plays the same number of
-    # regular-season games, and clubs that miss the playoffs play exactly that
-    # many, so a match is a playoff match only when it's past BOTH clubs'
-    # regular-season count.
-    unstaged = g['stage'].fillna('').eq('').groupby(g['season']).transform('all') | g['stage'].isin(['Regular', 'Playoff', 'Final'])
+    # Years without any stage label: COBI's Decision Day heuristic misfiles
+    # some final-weekend games. Sturdier here: every club plays the same
+    # number of regular-season games, and clubs that miss the playoffs play
+    # exactly that many, so a match is a playoff match only when it's past
+    # BOTH clubs' regular-season count. (Labeled years, 1996-2018 today, take
+    # generate_data's is_playoff from the labels.)
+    unstaged = g['stage'].fillna('').eq('').groupby(g['season']).transform('all')
     for season, sg in g[unstaged].groupby('season'):
         sg = sg.sort_values('date_game')
         counts = {}
@@ -419,6 +431,12 @@ def _soccer_games(lg):
                 rd = 'Final'
             elif any(t in st for t in STAGE_ROUND) and 'playoffs---' in st:
                 rd = STAGE_ROUND.get(st.split('playoffs---')[-1], 'R1')
+            elif _legacy_round(st):
+                rd = _legacy_round(st)
+                # ESPN files two 2013 West semifinal legs as 'knockout': the
+                # knockout round was one match, so a longer tie is a semifinal.
+                if rd == 'R1' and len(idxs) > 1:
+                    rd = 'R2'
             elif k in conf:
                 rd = 'Conf Final'
             else:

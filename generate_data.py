@@ -363,35 +363,57 @@ def _staged_year(y, sg):
     return y >= title_odds.FIRST_SEASON and (sg['stage'] != '').all()
 
 
+# Pre-2019 seasons with stage labels (footballcsv 1996-2001, ESPN slugs
+# 2002-2018, see title_odds.legacy_phase) use those labels; a year with none
+# falls back to the Decision Day heuristic.
+def _labeled_year(sg):
+    return (sg['stage'] != '').all()
+
+
+_staged_years = {int(y) for y, sg in games_lg.groupby(games_lg['date'].dt.year)
+                 if _staged_year(int(y), sg)}
+_labeled_years = {int(y) for y, sg in games_lg.groupby(games_lg['date'].dt.year)
+                  if int(y) not in _staged_years and _labeled_year(sg)}
+
+_legacy_po = pd.Series(False, index=games_lg.index)
+for y, sg in games_lg.groupby(games_lg['date'].dt.year):
+    if int(y) in _labeled_years:
+        _legacy_po.loc[sg.index] = title_odds.legacy_playoff_flags(list(sg['stage']), list(sg['date']))
+
 _decision_day_by_year = {}
 for y, sg in games_lg.groupby(games_lg['date'].dt.year):
     y = int(y)
-    if _staged_year(y, sg):
+    if y in _staged_years:
         if y in _rs_fixture_years:
             continue  # regular season still in progress
         rs = sg[sg['stage'] == 'regular-season']
+        dd = rs['date'].max().date() if not rs.empty else None
+    elif y in _labeled_years:
+        rs = sg[(sg['stage'].map(title_odds.legacy_phase) == 'regular') & ~_legacy_po.loc[sg.index]]
         dd = rs['date'].max().date() if not rs.empty else None
     else:
         dd = _decision_day(sg)
     if dd is not None:
         _decision_day_by_year[y] = dd
 
-_staged_years = {int(y) for y, sg in games_lg.groupby(games_lg['date'].dt.year)
-                 if _staged_year(int(y), sg)}
-
 
 def _is_playoff_row(row):
     if row['date'].year in _staged_years:
         return title_odds.stage_round(row['stage']) is not None
+    if row['date'].year in _labeled_years:
+        return bool(_legacy_po.loc[row.name])
     dd = _decision_day_by_year.get(row['date'].year)
     return dd is not None and row['date'].date() > dd
 
 
 def _is_regular_row(row):
     # Staged years: only 'regular-season' counts, so the 2020 MLS is Back
-    # knockout rounds and All-Star games stay out of W-D-L.
+    # knockout rounds and All-Star games stay out of W-D-L. Labeled years:
+    # the preseason friendly ESPN files under 2005 stays out too.
     if row['date'].year in _staged_years:
         return row['stage'] == 'regular-season'
+    if row['date'].year in _labeled_years:
+        return title_odds.legacy_phase(row['stage']) == 'regular' and not _legacy_po.loc[row.name]
     return not _is_playoff_row(row)
 
 
