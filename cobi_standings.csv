@@ -532,7 +532,7 @@ season,competition,team,gp,w,d,l,gf,ga,gd,pts
 2025,MLS,Atlanta United FC,34,5,13,16,38,63,-25,28
 2025,MLS,CF Montréal,34,6,10,18,34,60,-26,28
 2025,MLS,D.C. United,34,5,11,18,30,66,-36,26
-2026,MLS,Nashville SC,35,23,8,4,71,26,45,77
+2026,MLS,Nashville SC,36,23,8,5,71,27,44,77
 2026,MLS,Vancouver Whitecaps,36,21,7,8,77,34,43,70
 2026,MLS,FC Dallas,35,17,10,8,65,51,14,61
 2026,MLS,New England Revolution,36,19,4,13,57,48,9,61
@@ -541,10 +541,10 @@ season,competition,team,gp,w,d,l,gf,ga,gd,pts
 2026,MLS,St. Louis CITY SC,35,16,9,10,62,50,12,57
 2026,MLS,Chicago Fire FC,36,16,7,13,66,58,8,55
 2026,MLS,San Jose Earthquakes,36,15,10,11,61,55,6,55
+2026,MLS,FC Cincinnati,37,15,10,12,72,76,-4,55
 2026,MLS,Houston Dynamo FC,36,15,9,12,47,47,0,54
 2026,MLS,Philadelphia Union,36,15,8,13,67,54,13,53
 2026,MLS,Columbus Crew,36,16,5,15,63,52,11,53
-2026,MLS,FC Cincinnati,36,14,10,12,71,76,-5,52
 2026,MLS,Real Salt Lake,37,14,6,17,54,56,-2,48
 2026,MLS,LAFC,35,12,11,12,54,43,11,47
 2026,MLS,Portland Timbers,35,13,7,15,62,64,-2,46
