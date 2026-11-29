@@ -440,7 +440,10 @@ def _soccer_games(lg):
             elif k in conf:
                 rd = 'Conf Final'
             else:
-                rd = 'R1'
+                # 1996-2010's opening round was the Conference Semifinals
+                # (2002's was quarterfinals): rows labeled only 'Playoff' or
+                # '2007-playoffs' don't name it.
+                rd = 'R2' if season <= 2010 and season != 2002 else 'R1'
             last = g.loc[idxs[-1]]
             if rd == 'Final' or k == order[-1]:
                 hp, ap = last['home_pts'], last['visitor_pts']
