@@ -1054,12 +1054,23 @@ def run_pipeline(scrape=True):
                 trophy_records.append({'year': str(y), 'team': champ, 'honor': "Supporters Shield Champion"})
                 trophy_records.append({'year': str(y), 'team': ru,    'honor': "Supporters Shield Runner-Up"})
                 continue
-            ds_date = _regular_season_end_date(g, year_int == current_year)
-            if ds_date is None:
-                continue
-            if (date.today() - ds_date).days < 7:
-                continue
-            reg = g[g['date'].dt.date <= ds_date]
+            # Pre-2019 seasons with stage labels (footballcsv 1996-2001, ESPN
+            # slugs 2002-2018): the labels say which games are regular season.
+            # The >= 6-games heuristic below missed or misread the finale in
+            # most of 2001-2018 (no Shield for 2001-04/07/08, and 2013 cut
+            # short before the Red Bulls passed Sporting KC).
+            import title_odds
+            stg = g['stage'].fillna('') if 'stage' in g.columns else pd.Series('', index=g.index)
+            if year_int < title_odds.FIRST_SEASON and (stg != '').all():
+                po = title_odds.legacy_playoff_flags(list(stg), list(g['date']))
+                reg = g[(stg.map(title_odds.legacy_phase) == 'regular').to_numpy() & ~np.array(po)]
+            else:
+                ds_date = _regular_season_end_date(g, year_int == current_year)
+                if ds_date is None:
+                    continue
+                if (date.today() - ds_date).days < 7:
+                    continue
+                reg = g[g['date'].dt.date <= ds_date]
             if reg.empty:
                 continue
             # Per-team running totals: points, wins, goal differential, goals for.
@@ -1082,9 +1093,25 @@ def run_pipeline(scrape=True):
                         pass
                     else:
                         s[0] += 1
-            ranked = sorted(stats.items(),
-                            key=lambda kv: (kv[1][0], kv[1][1], kv[1][2], kv[1][3]),
-                            reverse=True)
+            if year_int <= 2004:
+                # 2000-2004 order: pts -> head-to-head pts among the tied
+                # clubs -> GD -> GF (wins weren't a tiebreaker). 2000 KC over
+                # Chicago on GD and 2004 Columbus over KC on GF, both with
+                # the season series level.
+                def _h2h(team):
+                    tied = {t for t, v in stats.items() if v[0] == stats[team][0]}
+                    pts = 0
+                    for _, r in reg.iterrows():
+                        h, a = r['home_team'], r['away_team']
+                        if team not in (h, a) or not ({h, a} - {team}) <= tied:
+                            continue
+                        us, them = (r['home_score'], r['away_score']) if team == h else (r['away_score'], r['home_score'])
+                        pts += 3 if us > them else 1 if us == them else 0
+                    return pts
+                key = lambda kv: (kv[1][0], _h2h(kv[0]), kv[1][2], kv[1][3])
+            else:
+                key = lambda kv: (kv[1][0], kv[1][1], kv[1][2], kv[1][3])
+            ranked = sorted(stats.items(), key=key, reverse=True)
             if len(ranked) < 2:
                 continue
             champ, _ = ranked[0]
