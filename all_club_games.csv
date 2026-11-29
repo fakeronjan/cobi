@@ -11,6 +11,9 @@ date,season,competition,league_match,home_team,away_team,home_score,away_score,h
 2026-11-24,2026,MLS,True,San Jose Earthquakes,Houston Dynamo FC,2,1,,,False,,False,PayPal Park,401933738,western-conference-playoffs---round-one
 2026-11-27,2026,MLS,True,Columbus Crew,Inter Miami CF,1,0,,,False,,False,ScottsMiracle-Gro Field,401933727,eastern-conference-playoffs---round-one
 2026-11-27,2026,MLS,True,Real Salt Lake,Vancouver Whitecaps,0,1,,,False,,False,America First Field,401933725,western-conference-playoffs---round-one
+2026-11-28,2026,MLS,True,Charlotte FC,Chicago Fire FC,2,1,,,False,,False,Bank of America Stadium,401933737,eastern-conference-playoffs---round-one
+2026-11-28,2026,MLS,True,Houston Dynamo FC,San Jose Earthquakes,3,2,,,False,,False,Shell Energy Stadium,401933724,western-conference-playoffs---round-one
+2026-11-28,2026,MLS,True,Philadelphia Union,New England Revolution,1,0,,,False,,False,Subaru Park,401933723,eastern-conference-playoffs---round-one
 1996-04-06,1996,MLS,True,San Jose Earthquakes,D.C. United,1,0,,,False,,False,,fbcsv-mls-1996-1996-04-06-San Jose Earthquakes-D.C. United,Regular
 1996-04-13,1996,MLS,True,LA Galaxy,Red Bull New York,2,1,,,False,,False,,fbcsv-mls-1996-1996-04-13-LA Galaxy-Red Bull New York,Regular
 1996-04-13,1996,MLS,True,Tampa Bay Mutiny,New England Revolution,3,2,,,False,,False,,fbcsv-mls-1996-1996-04-13-Tampa Bay Mutiny-New England Revolution,Regular
