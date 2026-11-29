@@ -1222,6 +1222,13 @@ _dm_all = daily_matchups.build_cached(_dm_seasons, _dm_games, _dm_fx, _dm_rating
 _dm_all = {s: d for s, d in _dm_all.items() if d}
 _dm_live = _dm_cur if _dm_fx is not None and len(_dm_fx) else None
 daily_matchups.add_juice(_dm_all, {s for s in _dm_all if s != _dm_live})
+
+# ── Rivalries tab (docs/data/rivalries/) ────────────────────────────────────
+# Every club pair's series, ratings and meetings (rivalries.py), from the
+# same MLS game list and playoff rule as the rest of the site.
+import rivalries
+print("Writing rivalries/...")
+rivalries.build(_dm_all, display_name, slug, 'MLS', games=games_lg)
 # Era names for display; 'home'/'away' stay canonical so club links resolve.
 for _s, _days in _dm_all.items():
     for _day in _days:
