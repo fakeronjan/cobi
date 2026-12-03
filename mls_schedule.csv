@@ -1,8 +1,5 @@
 date,home_team,away_team,stage,event_id
-2026-12-02,New England Revolution,Philadelphia Union,eastern-conference-playoffs---round-one,401933719
-2026-12-02,St. Louis CITY SC,LAFC,western-conference-playoffs---round-one,401933735
-2026-12-02,San Jose Earthquakes,Houston Dynamo FC,western-conference-playoffs---round-one,401933715
-2026-12-05,TBD Home,Columbus Crew,eastern-conference-playoffs---semifinals,401937601
+2026-12-05,New England Revolution,Columbus Crew,eastern-conference-playoffs---semifinals,401937601
 2026-12-06,Charlotte FC,FC Cincinnati,eastern-conference-playoffs---semifinals,401937455
-2026-12-06,FC Dallas,TBD Away,western-conference-playoffs---semifinals,401937600
-2026-12-06,Vancouver Whitecaps,TBD Away,western-conference-playoffs---semifinals,401937447
+2026-12-06,FC Dallas,St. Louis CITY SC,western-conference-playoffs---semifinals,401937600
+2026-12-06,Vancouver Whitecaps,San Jose Earthquakes,western-conference-playoffs---semifinals,401937447
