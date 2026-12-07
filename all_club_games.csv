@@ -19,6 +19,8 @@ date,season,competition,league_match,home_team,away_team,home_score,away_score,h
 2026-12-02,2026,MLS,True,St. Louis CITY SC,LAFC,1,0,,,False,,False,Energizer Park,401933735,western-conference-playoffs---round-one
 2026-12-02,2026,MLS,True,San Jose Earthquakes,Houston Dynamo FC,3,1,,,False,,False,PayPal Park,401933715,western-conference-playoffs---round-one
 2026-12-05,2026,MLS,True,New England Revolution,Columbus Crew,2,1,,,False,,False,Gillette Stadium,401937601,eastern-conference-playoffs---semifinals
+2026-12-06,2026,MLS,True,Charlotte FC,FC Cincinnati,3,1,,,False,,False,Bank of America Stadium,401937455,eastern-conference-playoffs---semifinals
+2026-12-06,2026,MLS,True,FC Dallas,St. Louis CITY SC,0,2,,,False,,False,Toyota Stadium,401937600,western-conference-playoffs---semifinals
 1996-04-06,1996,MLS,True,San Jose Earthquakes,D.C. United,1,0,,,False,,False,,fbcsv-mls-1996-1996-04-06-San Jose Earthquakes-D.C. United,Regular
 1996-04-13,1996,MLS,True,LA Galaxy,Red Bull New York,2,1,,,False,,False,,fbcsv-mls-1996-1996-04-13-LA Galaxy-Red Bull New York,Regular
 1996-04-13,1996,MLS,True,Tampa Bay Mutiny,New England Revolution,3,2,,,False,,False,,fbcsv-mls-1996-1996-04-13-Tampa Bay Mutiny-New England Revolution,Regular
