@@ -1181,6 +1181,27 @@ def run_pipeline(scrape=True):
         final_df = pd.merge(final_df, sub, on=['season', 'team'], how='left')
         final_df[col] = final_df[col].fillna('')
 
+    # A club is listed for a season only if it plays in that season (a game in
+    # the games file or a fixture on the schedule). Without this, a club on
+    # hiatus keeps a rating from older games still inside the window: San Jose
+    # showed up in 2006, the year the franchise moved to Houston, at 0-0-0.
+    # A season with no games or fixtures yet is left alone.
+    _active = (set(zip(df['season'].astype(str), df['home_team'])) |
+               set(zip(df['season'].astype(str), df['away_team'])))
+    if os.path.exists(SCHEDULE_PATH):
+        _sch = pd.read_csv(SCHEDULE_PATH, parse_dates=['date'])
+        _sch_season = _sch['date'].map(date_to_snapshot_season)
+        _active |= (set(zip(_sch_season, _sch['home_team'])) |
+                    set(zip(_sch_season, _sch['away_team'])))
+    _seasons_live = {s for s, _ in _active}
+    _keep = np.array([(s not in _seasons_live) or ((s, t) in _active)
+                      for s, t in zip(final_df['season'], final_df['team'])], dtype=bool)
+    if (~_keep).any():
+        _gone = final_df.loc[~_keep].groupby(['season', 'team']).size()
+        print(f"  Dropped {int((~_keep).sum())} rows for clubs with no games that season: "
+              + ', '.join(f"{t} {s}" for s, t in _gone.index))
+    final_df = final_df[_keep]
+
     final_df = final_df[[
         'ranking_id', 'date', 'season', 'team',
         'rating', 'rank', 'games_played',
@@ -1191,11 +1212,14 @@ def run_pipeline(scrape=True):
     final_df.sort_values(['ranking_id', 'rank'], inplace=True)
     final_df.drop_duplicates(keep='first', inplace=True)
     final_df = final_df[final_df['games_played'] >= min_games]
-    final_df['rank'] = (
-        final_df.groupby('ranking_id')['rating']
-        .rank(ascending=False, method='min')
-        .astype(int)
-    )
+    # Ranks count only the clubs listed on that date (O/D ranks too, so a
+    # dropped club never holds a slot).
+    for _col, _rk in (('rating', 'rank'), ('rating_o', 'rank_o'), ('rating_d', 'rank_d')):
+        final_df[_rk] = (
+            final_df.groupby('ranking_id')[_col]
+            .rank(ascending=False, method='min')
+            .astype(int)
+        )
     final_df.to_csv('cobi_ratings_final.csv', index=False)
     print(f"cobi_ratings_final.csv saved ({len(final_df):,} rows)")
 
