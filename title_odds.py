@@ -53,7 +53,7 @@ RATING_SCALE = 0.5
 # early (2.49 -> 2.55), but that rests on 7 champions. 0.518 is the measured
 # rating movement, not tuned to these checks (0.75 would hit the band
 # target, but that would be fitting to the test).
-DRIFT_SD0, DRIFT_K = 0.518, 0.51
+DRIFT_SD0, DRIFT_K = 0.51, 0.51   # 2026-12 refit for the mock-game ratings (was 0.518). RATING_SCALE re-checked: unchanged
 
 # The real playoff seeds: {season: {'East'/'West': [seed 1, seed 2, ...]}}.
 # Once the regular season is over these ARE the seeds: MLS's last tiebreaker

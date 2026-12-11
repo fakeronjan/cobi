@@ -19,11 +19,12 @@ import requests
 # PARAMETERS
 # ============================================================
 
-window_game_days = 100   # ~1 MLS season; tighter than ZIDANE/MESSI on
-                          # purpose - MLS has heavy player turnover (European
-                          # stars arriving post-prime, MLS young stars
-                          # leaving for Europe), so we want the ratings to
-                          # respond to current rosters quickly.
+window_game_days = 60    # fixed 60 match days (2026-12): game days are dates
+                          # with any MLS match, so 100 ran longer than a
+                          # season (more than a full season in the 2000s and
+                          # 2023-24); 60 keeps MLS under a season like the
+                          # rest of the fleet. MLS has heavy player turnover,
+                          # so the ratings should respond to current rosters.
 margin_cap       = 4
 shootout_margin  = 0.5
 home_field_adv   = 0.5
@@ -91,6 +92,21 @@ MLS_TEAM_ALIASES = {
 }
 
 
+# Mock games (2026-12, the fleet's shortened-season damping): every team-rating solve adds
+# RIDGE_LAM mock games per team against an average opponent at a 0 margin, so a team keeps about
+# E / (E + RIDGE_LAM) of its rating, E = its recency-weighted games in the window. RIDGE_LAM is 20% of a
+# median team's full regular season of evidence in this window (E_full = 11.35 weighted games): a full season
+# barely moves, a short one (or the first weeks of a season) is pulled toward average in proportion.
+RIDGE_LAM = 2.27
+
+
+def _with_mock_games(X, y, w, n_cols):
+    """Append RIDGE_LAM-weighted rows pulling the first n_cols columns (team ratings) toward 0."""
+    R = np.zeros((n_cols, X.shape[1]))
+    R[np.arange(n_cols), np.arange(n_cols)] = 1.0
+    return np.vstack([X, R]), np.concatenate([y, np.zeros(n_cols)]), np.concatenate([w, np.full(n_cols, RIDGE_LAM)])
+
+
 def _solve_wls(window_df):
     """
     Homebrew weighted-least-squares fakeronjan WLS solver. Replaces rankit.
@@ -129,6 +145,8 @@ def _solve_wls(window_df):
     X[-1, :] = 1.0
     y[-1] = 0.0
     w[-1] = 1.0e8
+
+    X, y, w = _with_mock_games(X, y, w, n_teams)
 
     sqrt_w = np.sqrt(w)
     Xw = X * sqrt_w[:, None]
@@ -206,6 +224,8 @@ def _solve_wls_od(window_df, off_share=0.5, goal_cap=None):
     w[-2] = 1.0e8
     X[-1, n_teams:] = 1.0
     w[-1] = 1.0e8
+
+    X, y, w = _with_mock_games(X, y, w, 2 * n_teams)
 
     sqrt_w = np.sqrt(w)
     sol, *_ = np.linalg.lstsq(X * sqrt_w[:, None], y * sqrt_w, rcond=None)
