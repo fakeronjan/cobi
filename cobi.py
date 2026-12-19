@@ -937,8 +937,8 @@ def run_pipeline(scrape=True):
 
     # ---- 7b. TROPHY DETECTION ----
     # MLS Cup: single game, played Nov-Dec. Last MLS match of each calendar
-    # year IS MLS Cup. Gated on (today > last match + 7 days) so the trophy
-    # only appears once the result is conclusive.
+    # year IS MLS Cup. The current year crowns only once ESPN's 'mls-cup'
+    # final is in and no MLS fixtures remain.
     print("\nDetecting trophies...")
     trophy_records = []  # rows of {year, team, honor}
 
@@ -964,22 +964,17 @@ def run_pipeline(scrape=True):
         for y, g in mls_df.groupby(mls_df['date'].dt.year):
             g = g.sort_values('date')
             last = g.iloc[-1]
-            last_date = pd.to_datetime(last['date']).date()
-            # In-progress gate applies ONLY to the current calendar year:
-            # the latest MLS game must be in the Cup window (Oct-Dec; early
-            # MLS Cups were in October) AND >= 7 days old (so we don't crown
-            # mid-final-weekend). For prior calendar years the last MLS game
-            # of the year IS the Cup final - no gate needed.
+            # In-progress gate applies ONLY to the current calendar year. For
+            # prior calendar years the last MLS game of the year IS the Cup
+            # final - no gate needed.
             if int(y) == current_year:
-                if last_date.month not in (10, 11, 12):
-                    continue
-                if (today - last_date).days < 7:
-                    continue
-                # Structural checks: 2026's Decision Day was 11/7 with the
-                # playoffs after it, so "last game of the year" crowned a
-                # regular-season winner. The last game has to be a playoff
-                # game and ESPN can't list any MLS fixtures still to play.
-                if str(last.get('stage') or '') in ('regular-season', 'Regular'):
+                # Structural check: crown only once the final itself has been
+                # played. ESPN labels every MLS Cup final 'mls-cup' (2019+),
+                # and ESPN can't list any MLS fixtures still to play. A date
+                # gate (7 days after the last game) held the 2026 champion
+                # back for a week; "last game of the year" alone crowned a
+                # regular-season winner off Decision Day.
+                if str(last.get('stage') or '') != 'mls-cup':
                     continue
                 if os.path.exists(SCHEDULE_PATH) and not pd.read_csv(SCHEDULE_PATH).empty:
                     continue
@@ -1009,9 +1004,15 @@ def run_pipeline(scrape=True):
             return None
         # Decision Day must be in the Sept-Nov window. No fall-back to other
         # months - that would crown an in-progress season as if it ended.
-        late = season_games[
-            (season_games['date'].dt.month >= 9) &
-            (season_games['date'].dt.month <= 11)
+        # Where ESPN stage labels exist, only regular-season games can be
+        # Decision Day: 2026 had six Round One playoff matches on 11/28, which
+        # read as a later "Decision Day" and blocked the Shield.
+        cand = season_games
+        if 'stage' in cand.columns and (cand['stage'] == 'regular-season').any():
+            cand = cand[cand['stage'] == 'regular-season']
+        late = cand[
+            (cand['date'].dt.month >= 9) &
+            (cand['date'].dt.month <= 11)
         ]
         if late.empty:
             return None
