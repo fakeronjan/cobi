@@ -1,13 +1,4 @@
 date,season,competition,league_match,home_team,away_team,home_score,away_score,home_pen,away_pen,penalties,shootout_winner,neutral,venue,event_id,stage
-2026-11-28,2026,MLS,True,Charlotte FC,Chicago Fire FC,2,1,,,False,,False,Bank of America Stadium,401933737,eastern-conference-playoffs---round-one
-2026-11-28,2026,MLS,True,Houston Dynamo FC,San Jose Earthquakes,3,2,,,False,,False,Shell Energy Stadium,401933724,western-conference-playoffs---round-one
-2026-11-28,2026,MLS,True,Philadelphia Union,New England Revolution,1,0,,,False,,False,Subaru Park,401933723,eastern-conference-playoffs---round-one
-2026-11-28,2026,MLS,True,FC Cincinnati,Nashville SC,1,0,,,False,,False,TQL Stadium,401933722,eastern-conference-playoffs---round-one
-2026-11-28,2026,MLS,True,LAFC,St. Louis CITY SC,4,1,,,False,,False,BMO Stadium,401933726,western-conference-playoffs---round-one
-2026-11-28,2026,MLS,True,Portland Timbers,FC Dallas,2,2,3.0,5.0,True,FC Dallas,False,Providence Park,401933721,western-conference-playoffs---round-one
-2026-12-02,2026,MLS,True,New England Revolution,Philadelphia Union,2,1,,,False,,False,Gillette Stadium,401933719,eastern-conference-playoffs---round-one
-2026-12-02,2026,MLS,True,St. Louis CITY SC,LAFC,1,0,,,False,,False,Energizer Park,401933735,western-conference-playoffs---round-one
-2026-12-02,2026,MLS,True,San Jose Earthquakes,Houston Dynamo FC,3,1,,,False,,False,PayPal Park,401933715,western-conference-playoffs---round-one
 2026-12-05,2026,MLS,True,New England Revolution,Columbus Crew,2,1,,,False,,False,Gillette Stadium,401937601,eastern-conference-playoffs---semifinals
 2026-12-06,2026,MLS,True,Charlotte FC,FC Cincinnati,3,1,,,False,,False,Bank of America Stadium,401937455,eastern-conference-playoffs---semifinals
 2026-12-06,2026,MLS,True,FC Dallas,St. Louis CITY SC,0,2,,,False,,False,Toyota Stadium,401937600,western-conference-playoffs---semifinals
@@ -1149,6 +1140,15 @@ date,season,competition,league_match,home_team,away_team,home_score,away_score,h
 2001-10-14,2001,MLS,True,San Jose Earthquakes,Miami Fusion,4,0,,,False,,False,,fbcsv-mls-2001-2001-10-14-San Jose Earthquakes-Miami Fusion,Playoff
 1996-10-20,1996,MLS,True,LA Galaxy,D.C. United,2,3,,,False,,True,Foxboro Stadium,wikipedia-1996-mls-cup,Final
 2001-10-21,2001,MLS,True,LA Galaxy,San Jose Earthquakes,1,2,,,False,,True,Crew Stadium,wikipedia-2001-mls-cup,Final
+2026-11-28,2026,MLS,True,Charlotte FC,Chicago Fire FC,2,1,,,False,,False,Bank of America Stadium,401933737,eastern-conference-playoffs---round-one
+2026-11-28,2026,MLS,True,Houston Dynamo FC,San Jose Earthquakes,3,2,,,False,,False,Shell Energy Stadium,401933724,western-conference-playoffs---round-one
+2026-11-28,2026,MLS,True,Philadelphia Union,New England Revolution,1,0,,,False,,False,Subaru Park,401933723,eastern-conference-playoffs---round-one
+2026-11-28,2026,MLS,True,FC Cincinnati,Nashville SC,1,0,,,False,,False,TQL Stadium,401933722,eastern-conference-playoffs---round-one
+2026-11-28,2026,MLS,True,LAFC,St. Louis CITY SC,4,1,,,False,,False,BMO Stadium,401933726,western-conference-playoffs---round-one
+2026-11-28,2026,MLS,True,Portland Timbers,FC Dallas,2,2,3.0,5.0,True,FC Dallas,False,Providence Park,401933721,western-conference-playoffs---round-one
+2026-12-02,2026,MLS,True,New England Revolution,Philadelphia Union,2,1,,,False,,False,Gillette Stadium,401933719,eastern-conference-playoffs---round-one
+2026-12-02,2026,MLS,True,St. Louis CITY SC,LAFC,1,0,,,False,,False,Energizer Park,401933735,western-conference-playoffs---round-one
+2026-12-02,2026,MLS,True,San Jose Earthquakes,Houston Dynamo FC,3,1,,,False,,False,PayPal Park,401933715,western-conference-playoffs---round-one
 2026-11-22,2026,MLS,True,Nashville SC,FC Cincinnati,0,1,,,False,,False,GEODIS Park,401933731,eastern-conference-playoffs---round-one
 2026-11-22,2026,MLS,True,Chicago Fire FC,Charlotte FC,1,2,,,False,,False,SeatGeek Stadium,401933730,eastern-conference-playoffs---round-one
 2026-11-22,2026,MLS,True,Vancouver Whitecaps,Real Salt Lake,2,0,,,False,,False,BC Place,401933729,western-conference-playoffs---round-one
